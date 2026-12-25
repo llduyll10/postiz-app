@@ -19,6 +19,9 @@ export interface IUploadProvider {
     ext: string
   ): Promise<UploadedStream>;
   removeFile(filePath: string): Promise<void>;
+  // Moves a stored file to the cheaper, rarely read storage class; only cloud
+  // storage has one
+  archiveFile?(filePath: string): Promise<void>;
   // Whether a public URL points at a file of this storage
   isStoredUrl(url: string): boolean;
   // Presigned URLs handed to the media processor, which has no storage

@@ -32,7 +32,7 @@ interface VideoStylesResponse {
   usage: { integrationId: string; style: string }[];
 }
 
-const useVideoStyles = () => {
+export const useVideoStyles = () => {
   const fetch = useFetch();
 
   const load = useCallback(async () => {
@@ -42,6 +42,7 @@ const useVideoStyles = () => {
   return useSWR('video-styles', load, {
     revalidateOnFocus: false,
     revalidateOnReconnect: false,
+    revalidateOnMount: true,
     fallbackData: { custom: [], usage: [] },
   });
 };

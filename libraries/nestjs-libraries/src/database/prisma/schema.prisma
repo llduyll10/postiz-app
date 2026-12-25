@@ -41,6 +41,7 @@ model Organization {
   sets                Sets[]
   videoStyles         VideoStyle[]
   videoStyleUsages    VideoStyleUsage[]
+  libraryVideos       LibraryVideo[]
   signatures          Signatures[]
   subscription        Subscription?
   tags                Tags[]
@@ -840,6 +841,35 @@ model VideoStyleUsage {
 
   @@unique([organizationId, integrationId])
   @@index([organizationId])
+}
+
+model LibraryVideo {
+  id             String       @id @default(uuid())
+  organizationId String
+  // the Media row of the stored file, so the video can be picked in a post
+  mediaId        String?
+  title          String
+  // key of a built-in style, or the id of a VideoStyle row
+  style          String?
+  path           String?
+  fileName       String?
+  originalSizeKb Int          @default(0)
+  sizeKb         Int          @default(0)
+  duration       Int          @default(0)
+  width          Int          @default(0)
+  height         Int          @default(0)
+  // processing | ready | failed
+  status         String       @default("processing")
+  error          String?
+  // standard | archive
+  storageClass   String       @default("standard")
+  archivedAt     DateTime?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  deletedAt      DateTime?
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, deletedAt, createdAt])
 }
 
 model ThirdParty {

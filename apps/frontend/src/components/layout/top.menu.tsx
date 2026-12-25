@@ -125,6 +125,38 @@ export const useMenuItem = () => {
       path: '/media',
     },
     {
+      name: t('library_videos', 'Kho video'),
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <path
+            d="M3 7.5C3 6.4 3.9 5.5 5 5.5H19C20.1 5.5 21 6.4 21 7.5V18C21 19.1 20.1 20 19 20H5C3.9 20 3 19.1 3 18V7.5Z"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M6 2.75H18"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+          <path
+            d="M10.25 10L14.75 12.75L10.25 15.5V10Z"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ),
+      path: '/videos',
+    },
+    {
       name: t('video_styles', 'Phong cách'),
       icon: (
         <svg

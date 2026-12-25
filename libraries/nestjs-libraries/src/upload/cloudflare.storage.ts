@@ -3,6 +3,7 @@ import {
   PutObjectCommand,
   GetObjectCommand,
   DeleteObjectCommand,
+  CopyObjectCommand,
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { Upload } from '@aws-sdk/lib-storage';
@@ -244,6 +245,25 @@ class CloudflareStorage implements IUploadProvider {
         Key: fileName,
         Body: body,
         ContentType: contentType,
+      })
+    );
+  }
+
+  // Accepts either the public URL or the bare key. R2 changes the storage
+  // class of an object by copying it onto itself
+  async archiveFile(filePath: string): Promise<void> {
+    const fileName = filePath.split('/').pop();
+    if (!fileName) {
+      return;
+    }
+
+    await this._client.send(
+      new CopyObjectCommand({
+        Bucket: this._bucketName,
+        Key: fileName,
+        CopySource: `${this._bucketName}/${fileName}`,
+        StorageClass: 'STANDARD_IA',
+        MetadataDirective: 'COPY',
       })
     );
   }
