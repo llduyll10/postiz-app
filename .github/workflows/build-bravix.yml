@@ -1,0 +1,43 @@
+---
+name: "Build Bravix image"
+
+on:
+  push:
+    branches:
+      - bravix
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: build-bravix
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to ghcr
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: Build and Push Image
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+          TAG="bravix-${GITHUB_SHA::7}"
+          docker buildx build --platform linux/amd64 \
+            -f Dockerfile.dev \
+            -t "$IMAGE:$TAG" -t "$IMAGE:bravix" \
+            --build-arg "NEXT_PUBLIC_VERSION=v2.30.1-$TAG" \
+            --provenance=false --sbom=false \
+            --push .
