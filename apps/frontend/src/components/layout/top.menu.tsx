@@ -124,6 +124,30 @@ export const useMenuItem = () => {
       ),
       path: '/media',
     },
+    {
+      name: t('video_styles', 'Phong cách'),
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <path
+            d="M12 3C7.03 3 3 6.8 3 11.5C3 15.1 5.9 18 9.5 18H11C11.83 18 12.5 18.67 12.5 19.5C12.5 20.33 13.17 21 14 21C18.42 21 21 17.2 21 12.5C21 7.25 16.97 3 12 3Z"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="7.75" cy="11" r="1.25" fill="currentColor" />
+          <circle cx="11" cy="7.5" r="1.25" fill="currentColor" />
+          <circle cx="15.5" cy="8.5" r="1.25" fill="currentColor" />
+        </svg>
+      ),
+      path: '/styles',
+    },
   ] satisfies MenuItemInterface[] as MenuItemInterface[];
 
   const secondMenu = [
