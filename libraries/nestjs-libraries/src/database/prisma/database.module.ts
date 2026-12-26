@@ -49,6 +49,8 @@ import { SetsService } from '@gitroom/nestjs-libraries/database/prisma/sets/sets
 import { SetsRepository } from '@gitroom/nestjs-libraries/database/prisma/sets/sets.repository';
 import { VideoStylesService } from '@gitroom/nestjs-libraries/database/prisma/video-styles/video-styles.service';
 import { VideoStylesRepository } from '@gitroom/nestjs-libraries/database/prisma/video-styles/video-styles.repository';
+import { ChannelSetsService } from '@gitroom/nestjs-libraries/database/prisma/channel-sets/channel-sets.service';
+import { ChannelSetsRepository } from '@gitroom/nestjs-libraries/database/prisma/channel-sets/channel-sets.repository';
 import { LibraryVideosService } from '@gitroom/nestjs-libraries/database/prisma/library-videos/library-videos.service';
 import { LibraryVideosRepository } from '@gitroom/nestjs-libraries/database/prisma/library-videos/library-videos.repository';
 import { ThirdPartyRepository } from '@gitroom/nestjs-libraries/database/prisma/third-party/third-party.repository';
@@ -124,6 +126,8 @@ import { AdminStatsService } from '@gitroom/nestjs-libraries/database/prisma/adm
     SetsRepository,
     VideoStylesService,
     VideoStylesRepository,
+    ChannelSetsService,
+    ChannelSetsRepository,
     LibraryVideosService,
     LibraryVideosRepository,
     ThirdPartyRepository,

@@ -38,6 +38,7 @@ import { SignatureController } from '@gitroom/backend/api/routes/signature.contr
 import { AutopostController } from '@gitroom/backend/api/routes/autopost.controller';
 import { SetsController } from '@gitroom/backend/api/routes/sets.controller';
 import { VideoStylesController } from '@gitroom/backend/api/routes/video-styles.controller';
+import { ChannelSetsController } from '@gitroom/backend/api/routes/channel-sets.controller';
 import { LibraryVideosController } from '@gitroom/backend/api/routes/library-videos.controller';
 import { ThirdPartyController } from '@gitroom/backend/api/routes/third-party.controller';
 import { MonitorController } from '@gitroom/backend/api/routes/monitor.controller';
@@ -77,6 +78,7 @@ const authenticatedController = [
   AutopostController,
   SetsController,
   VideoStylesController,
+  ChannelSetsController,
   LibraryVideosController,
   ThirdPartyController,
   OAuthAppController,
