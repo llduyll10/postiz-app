@@ -43,6 +43,19 @@ export const voicesList: VoiceItem[] = [
     ],
   },
   {
+    id: 'thien-minh',
+    name: 'Thiện Minh',
+    kind: 'preset',
+    origin: 'Giọng nam miền Bắc, kiểu kể chuyện, có sẵn của bộ đọc VieNeu, chạy tại máy',
+    description:
+      'Giọng anh chọn ngày 27/12 vì gần với giọng kênh mẫu. Dùng cho video kiểu nhân vật 2D kể chuyện.',
+    usedFor: 'Chưa dùng cho kênh nào',
+    howToUse:
+      'Trong thư mục tập: voice.py với voice = “Thiện Minh” (mẫu ở three-voxel/voice.py)',
+    notes: 'Đăng video dùng giọng này phải ghi “Giọng đọc AI”.',
+    samples: [{ label: 'Đọc thử', src: '/icons/voices/thien-minh.mp3' }],
+  },
+  {
     id: 'thanh-binh',
     name: 'Thanh Bình',
     kind: 'preset',
