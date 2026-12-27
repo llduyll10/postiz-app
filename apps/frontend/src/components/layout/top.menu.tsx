@@ -181,6 +181,27 @@ export const useMenuItem = () => {
       path: '/styles',
     },
     {
+      name: t('voices', 'Giọng đọc'),
+      icon: (
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="none"
+        >
+          <rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" strokeWidth="1.6" />
+          <path
+            d="M5.5 11.5C5.5 15.1 8.4 18 12 18C15.6 18 18.5 15.1 18.5 11.5M12 18V21"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+        </svg>
+      ),
+      path: '/voices',
+    },
+    {
       name: t('channel_sets', 'Bộ kênh'),
       icon: (
         <svg
